@@ -30,7 +30,14 @@ function App() {
   return (
     <>
       {/* Notifications Component */}
-      <ToastContainer className="notification"/>
+      <ToastContainer
+        className="notification"
+        position="bottom-right"
+        autoClose={2500}
+        limit={3}
+        pauseOnHover
+        theme="colored"
+      />
       {/* Providing Store to all routes */}
       <Provider store={store}>
         {/* Providing routes */}
