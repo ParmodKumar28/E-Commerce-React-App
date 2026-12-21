@@ -4,7 +4,7 @@ import { useSelector } from "react-redux"
 import styles from "./ProductsList.module.css"
 import { productsState } from "../../Redux/Reducers/productReducer"
 import Product from "../Product Card/ProductCard"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 export default function ProductsList() {
     // States
@@ -12,6 +12,7 @@ export default function ProductsList() {
 
     // Pagination current page
     const [currentPage, setCurrentPage] = useState(1)
+    const listRef = useRef(null)
     // Total items per page
     const itemsPerPage = 5
     const lastItemIndex = currentPage * itemsPerPage
@@ -31,7 +32,7 @@ export default function ProductsList() {
             setCurrentPage(page)
             // Scroll to top of products list when changing page
             window.scrollTo({
-                top: document.querySelector(`.${styles.productsListContainer}`).offsetTop - 100,
+                top: listRef.current ? listRef.current.offsetTop - 100 : 0,
                 behavior: "smooth",
             })
         }
@@ -81,7 +82,7 @@ export default function ProductsList() {
     return (
         <>
             {/* Products list container */}
-            <div className={styles.productsListContainer}>
+            <div className={styles.productsListContainer} ref={listRef}>
                 {/* Mapping each product to the product card */}
                 {currentProducts.map((product) => (
                     <Product key={product.id} product={product} />

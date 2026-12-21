@@ -38,7 +38,7 @@ export default function HomePage() {
                         className={styles.sortButton}
                         onClick={() => dispatch(sortProducts())}>
                         {sortPrice ?
-                            <img className={styles.close} src="https://cdn-icons-png.flaticon.com/128/1828/1828843.png" alt="img" />
+                            <span className={styles.close}>✕ Clear Sort</span>
                             : "Sort By Price"
                         }
                     </button>
