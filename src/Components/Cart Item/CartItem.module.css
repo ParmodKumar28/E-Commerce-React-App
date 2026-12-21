@@ -2,7 +2,7 @@
 .productContainer {
     position: relative;
     width: 100%;
-    max-width: 400px;
+    max-width: 320px;
     height: 500px; /* Fixed height for all cards */
     margin: 1rem auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -130,7 +130,7 @@
 /* Responsive Design */
 @media screen and (max-width: 768px) {
     .productContainer {
-        max-width: 90%; /* Adjust width for smaller screens */
+        max-width: 280px;
         height: 450px; /* Adjust height for smaller screens */
         padding: 1rem; /* Reduce padding */
     }
@@ -163,5 +163,11 @@
     .removeFromCartBtn {
         font-size: 0.9rem; /* Adjust button font size */
         padding: 0.6rem; /* Reduce padding */
+    }
+}
+
+@media screen and (min-width: 1760px) {
+    .productContainer {
+        max-width: 300px;
     }
 }
