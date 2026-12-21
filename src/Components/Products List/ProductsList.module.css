@@ -1,10 +1,10 @@
 .productsListContainer {
-    margin: 1rem;
+    margin: 0.5rem 1rem 1rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 0.5rem;
   }
   
   .pagination {
@@ -76,6 +76,23 @@
     min-width: 5rem;
   }
   
+  /* Big screens: 5 products per page, so arrange them as 3 + 2 or 5 in one row */
+  @media screen and (min-width: 1100px) and (max-width: 1759px) {
+    .productsListContainer {
+      max-width: 1150px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  @media screen and (min-width: 1760px) {
+    .productsListContainer {
+      max-width: 1800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
   /* Responsive styles */
   @media screen and (max-width: 768px) {
     .pagination {
