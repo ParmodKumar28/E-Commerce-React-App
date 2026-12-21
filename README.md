@@ -1,97 +1,120 @@
-# React E-commerce App 🛍️
+# 🛍️ React E-Commerce App
 
-Welcome to my React E-commerce App project! This is a full-fledged online shopping experience with a dynamic product catalog, cart functionality, and more. 🚀
+A simple online store built with **React**, **Redux Toolkit** and **Firebase Firestore**. Browse products, sort them by price, add your own, and manage a shopping cart that is saved in the cloud.
 
-## Table of Contents 📚
+> Built as a skill test at Coding Ninjas while learning React.
 
-- Introduction
-- Features
-- Technologies Used
-- Project Setup
-- Usage
-- Video
-- Contributing
+![Home page](docs/screenshots/home.png)
 
-## Introduction 🌟
+## ✨ Features
 
-This React E-commerce App is a showcase of a fully functional online store with a user-friendly interface. It allows users to browse products, add them to the cart, edit product details, and manage their shopping experience seamlessly.
+- **Browse products** with pagination (5 per page) and **sort by price**
+- **Add, edit and delete** products
+- **Product details page** with image gallery, rating, price and quantity selector
+- **Shopping cart** saved in Firestore: add, remove, increase and decrease quantity
+- Live **cart item count** in the navbar
+- **Toast notifications** for every success and error
+- **Responsive** layout for phones, tablets and large screens
 
-## Features ✨
+## 📸 Screenshots
 
-### Navbar:
+| Product page | Cart |
+| :---: | :---: |
+| ![Product page](docs/screenshots/product-page.png) | ![Cart](docs/screenshots/cart.png) |
 
-- Display cart items count dynamically.
-- Show relevant navigation links for easy navigation.
+| Add product | Mobile |
+| :---: | :---: |
+| ![Add product](docs/screenshots/add-product.png) | <img src="docs/screenshots/mobile.png" width="260" alt="Mobile view" /> |
 
-### All Products Page:
+## 🛠️ Tech Stack
 
-- Display a list of products from the API.
-- Edit product details inline with a pencil button.
-- Delete products with a confirmation alert.
-- Implement sorting by price with a cross button to remove the sort.
-- Add products to the cart with a user-friendly button.
+| Area | Tools |
+| --- | --- |
+| UI | React 18, CSS Modules |
+| Routing | React Router |
+| State | Redux Toolkit |
+| Cart storage | Firebase Firestore |
+| Product data | [DummyJSON](https://dummyjson.com) API |
+| Extras | React Toastify, React Spinners, React Rating Stars |
 
-### Create Page:
+## 🚀 Getting Started
 
-- Add new products to the database with a confirmation alert.
+**1. Clone and install**
 
-### Product Detail Page:
+```bash
+git clone https://github.com/ParmodKumar28/E-Commerce-React-App.git
+cd E-Commerce-React-App
+npm install
+```
 
-- Show comprehensive details of a selected product.
-- Add the product to the cart with a button.
+**2. Add your Firebase config**
 
-### Cart Page:
+Create a Firebase project with a Firestore database, then copy `.env.example` to `.env` and fill in your values:
 
-- Display all items in the cart.
-- Remove item from cart
-- Decrease quantity
-- Increase quantity
-- Handle errors and success alerts for a smooth user experience.
+```bash
+cp .env.example .env
+```
 
-### Error Handling:
+```env
+REACT_APP_API_KEY=
+REACT_APP_AUTH_DOMAIN=
+REACT_APP_PROJECT_ID=
+REACT_APP_STORAGE_BUCKET=
+REACT_APP_MESSAGING_SENDER_ID=
+REACT_APP_APP_ID=
+```
 
-- Efficiently handle errors from the API and display appropriate alerts.
+`.env` is git-ignored, so your keys stay private.
 
-### Redux Integration:
+**3. Run the app**
 
-- Utilize Redux Toolkit for state management, ensuring a seamless flow of data.
+```bash
+npm start
+```
 
-### Firebase
+Open [http://localhost:3000](http://localhost:3000).
 
-- Utilizing firebase firestore to add and remove cart items.
+## 🔒 Firestore Rules
 
-## Technologies Used 🛠️
+The app only uses a `cart` collection and has no login, so these rules allow just that:
 
-- React
-- Redux
-- React Router
-- JSON Server for creating a dummy ecommerce API
-- Firebase Firestore
-- React Loader
-- React Toastify
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cart/{itemId} {
+      allow read, delete: if true;
+      allow create: if request.resource.data.keys().hasOnly(['product', 'qty'])
+                    && request.resource.data.qty is int
+                    && request.resource.data.qty >= 1
+                    && request.resource.data.qty <= 100
+                    && request.resource.data.product is map;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qty'])
+                    && request.resource.data.qty is int
+                    && request.resource.data.qty >= 1
+                    && request.resource.data.qty <= 100;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+```
 
-## Project Setup 🚧
+## 📁 Project Structure
 
-1. Clone the repository:
-   git clone https://github.com/ParmodKumar28/E-Commerce-React-App
+```
+src/
+├── Components/   Navbar, Form, Product Card, Products List, Cart Item
+├── Pages/        HomePage, ProductPage, CartPage, 404
+├── Redux/        Store and reducers (products, cart)
+└── Config.js/    Firebase setup
+```
 
-2. Install dependencies:
-   cd E-COMMERCE REACT APP
-   npm install
-
-3. Start the React app:
-   npm start
-
-4. Open http://localhost:3000 in your browser.
-
-## Usage 🚀
-
-Explore the products, edit them, add to the cart, and enjoy a seamless shopping experience! 🛒
-
-## Video 📸
+## 🎥 Demo Video
 
 https://github.com/ParmodKumar28/E-Commerce-React-App/assets/91540271/40c043b5-7d8e-4f41-88a4-dc20620da6ca
 
-## Contributing 🤝
+## 🤝 Contributing
 
-Contributions are welcome! Feel free to open issues or submit pull requests to improve the project:)
+Contributions are welcome! Open an issue or submit a pull request to improve the project.
